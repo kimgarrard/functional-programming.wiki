@@ -1,1 +1,36 @@
-Welcome to the functional-programming wiki!
+Dit is een logboek waarin ik per dag heb opgeschreven wat ik heb gedaan en geleerd.
+
+# Week 1
+## Ma 04-11
+Vandaag zijn we een nieuw vak begonnen, genaamd ‘functional programming’. In de ochtend kwam Rik (een opdrachtgever) langs om te vertellen over wat hij graag zou willen zien. Dit waren ideeën voor datavisualisaties met de NMVW data. 
+Het doel van vandaag was om een concept neer te zetten, een repo aan te maken en je wiki bij te werken. 
+
+Ik ben begonnen met naar de collectie te kijken om inspiratie op te doen, hierna ben ik een beetje gaan brainstormen. Ik heb meerdere ideeën opgeschreven, maar daar was ik nog niet enthousiast hierover. Toen ben ik als 'pauze' het [artikel](https://www.freecodecamp.org/news/the-junior-developers-guide-to-writing-super-clean-and-readable-code-cd2568e08aae/) over schone en leesbare code gaan lezen. 
+Hierna ben ik verder gegaan met nadenken over mijn concept, ik had eerst bedacht dat ik iets met tijd wilde doen. Dat je bijvoorbeeld kon zien welke foto's er over de tijd verzameld zijn. Daarna kreeg ik een ander leuk idee: dat je een wereldkaart ziet gemaakt van foto’s, waarbij je per continent de foto’s ziet die daar zijn gemaakt. Hiervan weet ik alleen niet of dit überhaupt mogelijk is. 
+
+Verder heb ik alvast twee SPARQL queries geschreven, de ene met foto's en het (exacte) jaartal erbij en de andere met foto's en een URI per continent. 
+
+```bash
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?cho ?title ?img ?typeLabel ?date WHERE {
+
+  <https://hdl.handle.net/20.500.11840/termmaster1397> skos:narrower* ?type .
+  ?type skos:prefLabel ?typeLabel .
+
+  ?cho edm:object ?type .
+  ?cho dc:title ?title .
+  ?cho edm:isShownBy ?img .
+  ?cho dct:created ?date .
+  BIND (xsd:gYear(?date) AS ?year) .
+  
+  FILTER langMatches(lang(?title), "ned")
+} 
+```
+
+Bovenstaande code haalt alle foto's op (met type foto) met een titel, afbeelding en jaartal. 
