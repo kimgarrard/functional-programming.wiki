@@ -71,7 +71,9 @@ Deze haalt alle foto's op die binnen het continent Afrika vallen. De querie lijk
 ## Di 05-11
 In de ochtend begonnen we met een college van Danny over data opschonen en een beetje over D3. Tijdens de presentatie ging ik een beetje twijfelen over mijn concept, of dit eigenlijk wel kon met D3. Hierna heb ik met Laurens overlegd en heb ik mijn concept een klein beetje aangepast, nu worden de foto's op de kaart geplot als 'points' (die weergegeven worden met de foto's). Mijn vorige idee was dat simpelweg alle foto's uit het continent worden laten zien, maar dan in de vorm van het continent. Ook hebben we in stappen opgeschreven wat er moet gebeuren:
 
-- [ ] Data ophalen : foto's (type) & plaats (lattitude, longitude)
+- [ ] Data ophalen : foto's (type) & plaats (latitude, longitude) 
 - [ ] Querie in javascript zetten (omzetten in json)
 - [ ] Plotten in webtool, exploreren
 - [ ] Data transformeren, data laden in D3
+
+Omdat de latitude en longitude waarschijnlijk pas woensdag beschikbaar is, kan ik vandaag nog niks met SPARQL doen of exploreren met de data. 
