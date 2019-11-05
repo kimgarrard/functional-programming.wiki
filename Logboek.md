@@ -9,7 +9,8 @@ Ik ben begonnen met naar de collectie te kijken om inspiratie op te doen, hierna
 Hierna ben ik verder gegaan met nadenken over mijn concept, ik had eerst bedacht dat ik iets met tijd wilde doen. Dat je bijvoorbeeld kon zien welke foto's er over de tijd verzameld zijn. Daarna kreeg ik een ander leuk idee: dat je een wereldkaart ziet gemaakt van foto’s, waarbij je per continent de foto’s ziet die daar zijn gemaakt. Hiervan weet ik alleen niet of dit überhaupt mogelijk is. 
 
 Dit idee heb ik geschetst:
-![Schets](https://user-images.githubusercontent.com/43337685/68192920-68431880-ffb2-11e9-9528-292fe20cbdf8.jpg)
+
+![Schets](https://user-images.githubusercontent.com/43337685/68198081-a98bf600-ffbb-11e9-9abf-7ab35315571e.png)
 
 Verder heb ik alvast twee SPARQL queries geschreven, de ene met foto's en het (exacte) jaartal erbij en de andere met foto's en een URI per continent. 
 
