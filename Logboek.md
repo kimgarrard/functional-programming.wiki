@@ -76,4 +76,19 @@ In de ochtend begonnen we met een college van Danny over data opschonen en een b
 - [ ] Plotten in webtool, exploreren
 - [ ] Data transformeren, data laden in D3
 
+
 Omdat de latitude en longitude waarschijnlijk pas woensdag beschikbaar is, kan ik vandaag nog niks met SPARQL doen of exploreren met de data. 
+Hierom ben ik verder gegaan met oefenen met het opschonen van data, ik ben begonnen met de basis van split en replace en heb dit in codepen gedaan. 
+
+```bash
+const mijnNaam = "Kim Garrard"
+    .split(" ")
+
+console.log(mijnNaam)
+
+const mijnNaamTwee = "Kim Garrard"
+    .split(" ")[0]
+    .replace("Kim", "Kimmie")
+
+console.log(mijnNaamTwee)
+```
