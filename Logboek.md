@@ -12,7 +12,7 @@ Dit idee heb ik geschetst:
 
 ![Schets](https://user-images.githubusercontent.com/43337685/68198081-a98bf600-ffbb-11e9-9abf-7ab35315571e.png)
 
-Verder heb ik alvast twee SPARQL queries geschreven, de ene met foto's en het (exacte) jaartal erbij en de andere met foto's en een URI per continent. 
+Verder heb ik alvast twee SPARQL queries geschreven, de ene met foto's en het (exacte) jaartal erbij:
 
 ```bash
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -38,3 +38,32 @@ SELECT ?cho ?title ?img ?typeLabel ?date WHERE {
 ```
 
 Bovenstaande code haalt alle foto's op (met type foto) met een titel, afbeelding en jaartal. 
+
+De andere querie haalt foto's op binnen een continent met een URI:
+
+```bash
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?cho ?title ?img ?typeLabel ?placeName WHERE {
+
+  <https://hdl.handle.net/20.500.11840/termmaster1397> skos:narrower* ?type .
+  <https://hdl.handle.net/20.500.11840/termmaster3> skos:narrower* ?place .
+  
+  ?type skos:prefLabel ?typeLabel .
+  ?place skos:prefLabel ?placeName .
+
+  ?cho edm:object ?type .
+  ?cho dc:title ?title .
+  ?cho edm:isShownBy ?img .
+  ?cho dct:spatial ?place .
+  
+  FILTER langMatches(lang(?title), "ned")
+} 
+```
+
+Deze haalt alle foto's op die binnen het continent Afrika vallen. De querie lijkt alleen niet helemaal te kloppen, want dit geeft maar 34 resultaten. Hiervoor ga ik Ivo even een bericht sturen op slack. 
