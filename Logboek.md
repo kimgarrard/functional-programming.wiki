@@ -81,12 +81,12 @@ Omdat de latitude en longitude waarschijnlijk pas woensdag beschikbaar is, kan i
 Hierom ben ik verder gegaan met oefenen met het opschonen van data, ik ben begonnen met de basis van split en replace en heb dit in codepen gedaan. 
 
 ```bash
-const mijnNaam = "Kim Garrard"
+let mijnNaam = "Kim Garrard"
     .split(" ")
 
 console.log(mijnNaam)
 
-const mijnNaamTwee = "Kim Garrard"
+let mijnNaamTwee = "Kim Garrard"
     .split(" ")[0]
     .replace("Kim", "Kimmie")
 
