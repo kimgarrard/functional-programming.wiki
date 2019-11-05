@@ -67,3 +67,6 @@ SELECT ?cho ?title ?img ?typeLabel ?placeName WHERE {
 ```
 
 Deze haalt alle foto's op die binnen het continent Afrika vallen. De querie lijkt alleen niet helemaal te kloppen, want dit geeft maar 34 resultaten. Hiervoor ga ik Ivo even een bericht sturen op slack. 
+
+## Di 05-11
+In de ochtend begonnen we met een college van Danny over data opschonen en een beetje over D3. Tijdens de presentatie ging ik een beetje twijfelen over mijn concept, of dit eigenlijk wel kon met D3. Hierna heb ik met Laurens overlegd en heb ik mijn concept een klein beetje aangepast, nu worden de foto's op de kaart geplot als 'points' (die weergegeven worden met de foto's). Mijn vorige idee was dat simpelweg alle foto's uit het continent worden laten zien, maar dan in de vorm van het continent.
