@@ -142,3 +142,63 @@ Dit is wat ik vandaag geprobeerd heb, maar helaas is het dus nog niet gelukt. Mo
 Vandaag ben ik begonnen met een snelle schets van mijn idee digitaal te maken, dit is hoe ik het eigenlijk zou willen (ik heb geen idee of dat zal lukken). 
 
 ![WorldMap_CollageTitle2](https://user-images.githubusercontent.com/43337685/68288942-95acc680-0085-11ea-867f-2aeae3dbbf95.png)
+
+Daarna kregen we les van Ivo, hij heeft uitgelegd wat er nu allemaal mogelijk was. Na de uitleg ben ik bezig geweest met mijn querie schrijven. Dit lukte eerst niet helemaal, mijn code zag er eerst zo uit
+```bash
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?cho ?title ?typeLabel ?img ?lat ?long WHERE {
+  <https://hdl.handle.net/20.500.11840/termmaster1397> skos:narrower* ?type .
+  ?type skos:prefLabel ?typeLabel .
+  
+  ?cho dc:title ?title .
+  ?cho edm:isShownBy ?img .
+  ?cho skos:exactMatch/wgs84:lat ?lat .
+  ?cho skos:exactMatch/wgs84:long ?long .
+  
+}
+```
+
+Hier ben ik even mee gaan spelen, maar ik kwam er niet uit. Toen kwam Ivo met extra uitleg, en zei hij dat het wel belangrijk was om de dct:spatial te gebruiken. Als je deze niet gebruikt werkt het namelijk niet. 
+
+Dit is nu mijn code 
+```bash
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?cho ?title ?typeLabel ?img ?placeName ?lat ?long WHERE {
+  <https://hdl.handle.net/20.500.11840/termmaster1397> skos:narrower* ?type .
+  ?type skos:prefLabel ?typeLabel .
+  
+  ?cho dc:title ?title .
+  ?cho edm:isShownBy ?img .
+  ?cho dct:spatial ?place .
+  ?place skos:prefLabel ?placeName . 
+  ?place skos:exactMatch/wgs84:lat ?lat .
+  ?place skos:exactMatch/wgs84:long ?long .
+  
+}
+```
