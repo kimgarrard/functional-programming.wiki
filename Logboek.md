@@ -78,6 +78,7 @@ In de ochtend begonnen we met een college van Danny over data opschonen en een b
 
 
 Omdat de latitude en longitude waarschijnlijk pas woensdag beschikbaar is, kan ik vandaag nog niks met SPARQL doen of exploreren met de data. 
+
 Hierom ben ik verder gegaan met oefenen met het opschonen van data, ik ben begonnen met de basis van split en replace en heb dit in codepen gedaan. 
 
 ```bash
@@ -92,3 +93,6 @@ let mijnNaamTwee = "Kim Garrard"
 
 console.log(mijnNaamTwee)
 ```
+
+Hier maak ik eerst aparte arrays aan met split. Vervolgens heb ik mijn voornaam veranderd aan de hand van replace. 
+Hierna wilde ik meer oefenen door aan de slag te gaan met de data van de enquete, ik wilde bij de geboortedata alle mensen die ingevuld hadden dat ze in 2019 geboren zijn veranderen in 'geen antwoord'.
