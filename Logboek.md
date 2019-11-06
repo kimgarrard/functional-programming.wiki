@@ -202,3 +202,5 @@ SELECT ?cho ?title ?typeLabel ?img ?placeName ?lat ?long WHERE {
   
 }
 ```
+
+Deze code haalt nu alle objecten op met het type 'foto' en daarbij komt dan een titel, een afbeelding, een plaatsnaam en de latitude en longitude. 
