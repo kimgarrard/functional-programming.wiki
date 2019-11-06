@@ -34,6 +34,7 @@ SELECT ?cho ?title ?img ?typeLabel ?date WHERE {
   BIND (xsd:gYear(?date) AS ?year) .
   
   FILTER langMatches(lang(?title), "ned")
+
 } 
 ```
 
@@ -63,6 +64,7 @@ SELECT ?cho ?title ?img ?typeLabel ?placeName WHERE {
   ?cho dct:spatial ?place .
   
   FILTER langMatches(lang(?title), "ned")
+
 } 
 ```
 
