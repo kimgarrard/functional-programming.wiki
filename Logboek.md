@@ -96,3 +96,23 @@ console.log(mijnNaamTwee)
 
 Hier maak ik eerst aparte arrays aan met split. Vervolgens heb ik mijn voornaam veranderd aan de hand van replace. 
 Hierna wilde ik meer oefenen door aan de slag te gaan met de data van de enquete, ik wilde bij de geboortedata alle mensen die ingevuld hadden dat ze in 2019 geboren zijn veranderen in 'geen antwoord'.
+
+```bash
+let geboortedata = `GEBOORTEDATA KOLOM`
+    .split("\n")
+    // .replace("00", "HA")
+
+console.log(geboortedata)
+```
+
+Ik ben begonnen met de kolom copy pasten en te splitten op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. 
+
+```bash
+geboortedata.forEach(function(element, c) {
+  if(element === '29-10-94') geboortedata[c] = 'OK'
+  console.log(element);
+});
+
+console.log(geboortedata)
+```
+
