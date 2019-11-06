@@ -140,3 +140,5 @@ Dit is wat ik vandaag geprobeerd heb, maar helaas is het dus nog niet gelukt. Mo
 
 ## Wo 06-11
 Vandaag ben ik begonnen met een snelle schets van mijn idee digitaal te maken, dit is hoe ik het eigenlijk zou willen (ik heb geen idee of dat zal lukken). 
+
+![WorldMap_CollageTitle2](https://user-images.githubusercontent.com/43337685/68288942-95acc680-0085-11ea-867f-2aeae3dbbf95.png)
