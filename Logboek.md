@@ -160,6 +160,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?cho ?title ?typeLabel ?img ?lat ?long WHERE {
+
   <https://hdl.handle.net/20.500.11840/termmaster1397> skos:narrower* ?type .
   ?type skos:prefLabel ?typeLabel .
   
@@ -190,6 +191,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?cho ?title ?typeLabel ?img ?placeName ?lat ?long WHERE {
+
   <https://hdl.handle.net/20.500.11840/termmaster1397> skos:narrower* ?type .
   ?type skos:prefLabel ?typeLabel .
   
