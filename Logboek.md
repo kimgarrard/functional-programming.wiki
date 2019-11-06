@@ -116,5 +116,27 @@ geboortedata.forEach(function(element, c) {
 console.log(geboortedata)
 ```
 
+Verder zag ik dat er een datum anders was geschreven, deze heb ik omgeschreven. Hoe ik dat hier heb gedaan is een beetje omslachtig, aangezien het ook met de .replace had gekund. 
+```bash
+geboortedata.forEach(function(element, c) {
+  if(element === '1/1/0001') geboortedata[c] = '01-01-01'
+  console.log(element);
+});
 
+console.log(geboortedata)
+```
 
+Daarna ben ik verder gegaan met alle geboortedata, ik wilde de laatste twee getallen veranderen. Het lukte me alleen niet om die te pakken, ik dacht dat dit met .indexOf of .slice zou kunnen. Ik heb de documentatie wel gelezen op MDN maar ik kwam er nog niet helemaal uit. 
+
+```bash
+geboortedata.forEach(function(element, c) {
+geboortedata[0] = geboortedata[0].slice(0, geboortedata[0].indexOf(“00)) + “TEST”
+});
+
+console.log(geboortedata)
+```
+
+Dit is wat ik vandaag geprobeerd heb, maar helaas is het dus nog niet gelukt. Morgen wil ik weer verder gaan met de data opschoenen. 
+
+## Wo 06-11
+Vandaag ben ik begonnen met een snelle schets van mijn idee digitaal te maken, dit is hoe ik het eigenlijk zou willen (ik heb geen idee of dat zal lukken). 
