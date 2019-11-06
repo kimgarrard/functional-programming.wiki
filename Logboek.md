@@ -209,4 +209,14 @@ SELECT ?cho ?title ?typeLabel ?img ?placeName ?lat ?long WHERE {
 
 Deze code haalt nu alle objecten op met het type 'foto' en daarbij komt dan een titel, een afbeelding, een plaatsnaam en de latitude en longitude. 
 
-Nu ik de querie heb geschreven wilde ik weer verder gaan met de data opschonen. In de slack heb ik eerst [dit document](https://docs.google.com/presentation/d/1ynCL4B4DyQ65V3cvjfZvbT2a9YrITbhUUUICoOjAP4c/edit#slide=id.g7081ab7627_0_38) goed bekeken, deze vond ik echt heel handig!
+Nu ik de querie heb geschreven wilde ik weer verder gaan met de data opschonen. In de slack heb ik eerst [dit document](https://docs.google.com/presentation/d/1ynCL4B4DyQ65V3cvjfZvbT2a9YrITbhUUUICoOjAP4c/edit#slide=id.g7081ab7627_0_38) goed bekeken, deze vond ik echt heel handig! Omdat ik dit document had gelezen en alles nu beter snapte, is het me al snel gelukt om de array te veranderen als de geboortedatum eindigt met 19. 
+
+```bash
+geboortedata.forEach(function(element, c) {
+  if(element.endsWith('19')) geboortedata[c] = ''
+  console.log(element);
+});
+
+console.log(geboortedata)
+```
+
