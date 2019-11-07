@@ -5,7 +5,7 @@ Voor mijn code heb ik de volgende data nodig:
 - Latitude en longitude van deze objecten
 
 Na de les van Ivo heb ik mijn uiteindelijk querie geschreven
-```bash
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
