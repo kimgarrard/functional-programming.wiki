@@ -28,7 +28,99 @@ console.log(mijnNaamTwee)
 ```
 
 Hier maak ik eerst aparte arrays aan met split. Vervolgens heb ik mijn voornaam veranderd aan de hand van replace. 
-Hierna wilde ik meer oefenen door aan de slag te gaan met de data van de enquete, ik wilde bij de geboortedata alle mensen die ingevuld hadden dat ze in 2019 geboren zijn veranderen in 'geen antwoord'.
+
+Hierna wilde ik meer oefenen door aan de slag te gaan met de data van de enquete, ik wilde bij de geboortedata alle mensen die ingevuld hadden dat ze in 2019 geboren zijn veranderen in 'geen antwoord'. 
+Ik ben begonnen met de data uit de kolom te copy pasten
+
+<details>
+<summary>Alle data</summary>
+
+```javascript
+let geboortedata = `06-04-00
+01-04-00
+27-08-95
+08-03-00
+09-05-96
+08-07-97
+07-04-95
+23-10-96
+25-03-19
+
+24-03-97
+29-08-93
+02-02-97
+28-05-00
+09-12-19
+15-03-91
+06-04-96
+23-07-95
+21-05-97
+
+02-10-95
+27-07-97
+21-09-99
+05-10-94
+09-01-93
+15-10-98
+16-07-98
+03-07-98
+10-02-97
+11-12-97
+17-08-95
+01-06-97
+12-04-95
+16-09-96
+11-12-93
+28-11-97
+20-11-95
+11-04-94
+25-11-96
+11-04-98
+27-03-98
+23-05-97
+29-08-94
+07-02-93
+28-09-96
+05-07-94
+11-07-98
+31-07-97
+03-11-97
+12-09-97
+20-03-99
+29-07-90
+16-03-98
+23-11-95
+04-07-98
+13-04-96
+27-01-97
+25-11-98
+27-01-19
+01-04-19
+24-01-95
+11-01-99
+17-10-96
+12-05-19
+01-08-19
+17-07-99
+07-05-00
+18-08-00
+08-11-19
+30-07-97
+01-03-95
+08-10-99
+06-07-97
+29-10-94
+1/1/0001
+03-09-92
+09-04-19
+29-04-97
+02-01-97
+02-12-98
+
+08-01-96`
+```
+
+</details>
 
 ```javascript
 let geboortedata = `GEBOORTEDATA KOLOM`
@@ -38,7 +130,7 @@ let geboortedata = `GEBOORTEDATA KOLOM`
 console.log(geboortedata)
 ```
 
-Ik ben begonnen met de kolom copy pasten en te splitten op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. 
+Hierna heb ik gesplit op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. 
 
 ```javascript
 geboortedata.forEach(function(element, c) {
@@ -74,7 +166,7 @@ Dit is wat ik geprobeerd had, maar dit is nog niet gelukt. Hier wil ik morgen ve
 ## Wo 06-11
 In slack heb ik eerst [dit document](https://docs.google.com/presentation/d/1ynCL4B4DyQ65V3cvjfZvbT2a9YrITbhUUUICoOjAP4c/edit#slide=id.g7081ab7627_0_38) goed bekeken, deze vond ik echt heel handig! Omdat ik dit document had gelezen en alles nu beter snapte, is het me al snel gelukt om de array te veranderen als de geboortedatum eindigt met 19. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   if(element.endsWith('19')) geboortedata[c] = ''
   console.log(element);
@@ -86,9 +178,9 @@ console.log(geboortedata)
 Wat ik alleen wil is iets schrijven met een if, wanneer de laatste twee getallen hoger zijn dan .., replace de array dan met ''. Ook zijn er nog veel meer dingen die ik aan wil passen, zo had iemand een geboortdatum anders opgeschreven (1/1/0001). Ik wil er ook voor zorgen dat dit aangepast wordt, hier ga ik morgen mee verder. 
 
 ## Do 07-11
-Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast. 
+Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het letterlijk met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   geboortedata[c] = element.replace(/\//g, '-')
   if(element.endsWith('19')) geboortedata[c] = ''
@@ -96,7 +188,7 @@ geboortedata.forEach(function(element, c) {
 ```
 
 Hierna heb ik de forEarch functie vervangen met .map. Dit lukte eerst nog niet, maar uiteindelijk kwam ik erachter dat je dan een nieuwe variabele aan moet maken en return moet gebruiken. 
-```bash
+```javascript
 let newArray = geboortedata.map(el => {
   return el.replace(/\//g, '-')
   console.log(el)
@@ -105,8 +197,8 @@ let newArray = geboortedata.map(el => {
 console.log(newArray)
 ```
 
-Daarna heb ik 
-```bash
+Daarna heb ik alle data die eindigde met '19' (dus 2019), vervangen door deze waarde leeg te laten. 
+```javascript
 let newArray = geboortedata.map(el => {
   return el.replace(/\//g, '-')
   if(el.endsWith('19')) el = ''
@@ -116,3 +208,19 @@ let newArray = geboortedata.map(el => {
 
 console.log(newArray)
 ```
+
+Dit heb ik eerst met bovenstaande manier geprobeerd, maar dit werkte helaas niet. Dat komt omdat wanneer je de return maar 1 keer kan gebruiken, daarna gebeurt er niks meer. Na veel priegelen is het me uiteindelijk gelukt
+
+```javascript
+let newArray = geboortedata.map(el => {
+  el = el.replace(/\//g, '-') 
+  if(el.endsWith('19')) el = ''
+  
+  return el;
+});
+
+console.log(newArray)
+
+```
+
+Hierna ben ik mijn code in Atom gaan schrijven (in plaats van in codepen) en heb ik de code in functies opgeschreven. Nadat dit gelukt was, wilde ik ook nog de '1-1-0001' datum fixen. Dit wilde ik doen door er '01-01-01' van te maken. Dit wilde ik niet alleen voor deze specifiek schrijven, maar voor in het algemeen. Ik wilde ervoor zorgen dat de structuur van de datum altijd xx-xx-xx zou worden. 
