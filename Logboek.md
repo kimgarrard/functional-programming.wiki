@@ -224,6 +224,7 @@ Wat ik alleen wil is iets schrijven met een if, wanneer de laatste twee getallen
 
 ## Do 07-11
 Stap voor stap de dingen die ik in de geboortedata wil opschonen:
+- [ ] forEach vervangen door .map
 - [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
 - [ ] Vervang alle '/' met '-'.
 - [ ] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
