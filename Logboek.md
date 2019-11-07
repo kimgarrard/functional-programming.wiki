@@ -225,17 +225,24 @@ Wat ik alleen wil is iets schrijven met een if, wanneer de laatste twee getallen
 ## Do 07-11
 Stap voor stap de dingen die ik in de geboortedata wil opschonen:
 - [ ] forEach vervangen door .map
-- [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
 - [ ] Vervang alle '/' met '-'.
+- [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
 - [ ] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
 - [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaan, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
 - [ ] *Vervang alle lege arrays met 'null'
 
+Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast. 
+
+```bash
+geboortedata.forEach(function(element, c) {
+  geboortedata[c] = element.replace(/\//g, '-')
+  if(element.endsWith('19')) geboortedata[c] = ''
+});
+```
+
 Ik ben begonnen met het vervangen van de forEarch met .map. Dit lukte eerst nog niet, maar uiteindelijk kwam ik erachter dat je dan een nieuwe variabele aan moet maken en return moet gebruiken. 
 ```bash
 let newArray = geboortedata.map(el => {
-  // el.replace(/\//g, '-')
-  // geboortedata[el] = el.replace("08-01-96", "BOE!")
   return el.replace(/\//g, '-')
   console.log(el)
 });
