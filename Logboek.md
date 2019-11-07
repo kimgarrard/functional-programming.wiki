@@ -240,7 +240,7 @@ geboortedata.forEach(function(element, c) {
 });
 ```
 
-Ik ben begonnen met het vervangen van de forEarch met .map. Dit lukte eerst nog niet, maar uiteindelijk kwam ik erachter dat je dan een nieuwe variabele aan moet maken en return moet gebruiken. 
+Hierna heb ik de forEarch functie vervangen met .map. Dit lukte eerst nog niet, maar uiteindelijk kwam ik erachter dat je dan een nieuwe variabele aan moet maken en return moet gebruiken. 
 ```bash
 let newArray = geboortedata.map(el => {
   return el.replace(/\//g, '-')
