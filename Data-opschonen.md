@@ -224,3 +224,5 @@ console.log(newArray)
 ```
 
 Hierna ben ik mijn code in Atom gaan schrijven (in plaats van in codepen) en heb ik de code in functies opgeschreven. Nadat dit gelukt was, wilde ik ook nog de '1-1-0001' datum fixen. Dit wilde ik doen door er '01-01-01' van te maken. Dit wilde ik niet alleen voor deze specifiek schrijven, maar voor in het algemeen. Ik wilde ervoor zorgen dat de structuur van de datum altijd xx-xx-xx zou worden. 
+
+Dit vond ik echt heel lastig, ik kwam er echt niet uit. Ik heb het geprobeerd met indexOf en met 
