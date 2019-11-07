@@ -227,5 +227,6 @@ Stap voor stap de dingen die ik in de geboortedata wil opschonen:
 - [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
 - [ ] Vervang alle '/' met '-'.
 - [ ] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
-- [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaat, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
+- [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaan, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
+- [ ] *Vervang alle lege arrays met 'null'
 
