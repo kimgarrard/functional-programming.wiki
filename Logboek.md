@@ -14,7 +14,7 @@ Dit idee heb ik geschetst:
 
 Verder heb ik alvast twee SPARQL queries geschreven, de ene met foto's en het (exacte) jaartal erbij:
 
-```bash
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -42,7 +42,7 @@ Bovenstaande code haalt alle foto's op (met type foto) met een titel, afbeelding
 
 De andere querie haalt foto's op binnen een continent met een URI:
 
-```bash
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -83,7 +83,7 @@ Omdat de latitude en longitude waarschijnlijk pas woensdag beschikbaar is, kan i
 
 Hierom ben ik verder gegaan met oefenen met het opschonen van data, ik ben begonnen met de basis van split en replace en heb dit in codepen gedaan. 
 
-```bash
+```javascript
 let mijnNaam = "Kim Garrard"
     .split(" ")
 
@@ -99,7 +99,7 @@ console.log(mijnNaamTwee)
 Hier maak ik eerst aparte arrays aan met split. Vervolgens heb ik mijn voornaam veranderd aan de hand van replace. 
 Hierna wilde ik meer oefenen door aan de slag te gaan met de data van de enquete, ik wilde bij de geboortedata alle mensen die ingevuld hadden dat ze in 2019 geboren zijn veranderen in 'geen antwoord'.
 
-```bash
+```javascript
 let geboortedata = `GEBOORTEDATA KOLOM`
     .split("\n")
     // .replace("00", "HA")
@@ -109,7 +109,7 @@ console.log(geboortedata)
 
 Ik ben begonnen met de kolom copy pasten en te splitten op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   if(element === '29-10-94') geboortedata[c] = 'OK'
   console.log(element);
@@ -119,7 +119,7 @@ console.log(geboortedata)
 ```
 
 Verder zag ik dat er een datum anders was geschreven, deze heb ik omgeschreven. Hoe ik dat hier heb gedaan is een beetje omslachtig, aangezien het ook met de .replace had gekund. 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   if(element === '1/1/0001') geboortedata[c] = '01-01-01'
   console.log(element);
@@ -130,7 +130,7 @@ console.log(geboortedata)
 
 Daarna ben ik verder gegaan met alle geboortedata, ik wilde de laatste twee getallen veranderen. Het lukte me alleen niet om die te pakken, ik dacht dat dit met .indexOf of .slice zou kunnen. Ik heb de documentatie wel gelezen op MDN maar ik kwam er nog niet helemaal uit. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
 geboortedata[0] = geboortedata[0].slice(0, geboortedata[0].indexOf(“00)) + “TEST”
 });
@@ -146,7 +146,7 @@ Vandaag ben ik begonnen met een snelle schets van mijn idee digitaal te maken, d
 ![WorldMap_CollageTitle2](https://user-images.githubusercontent.com/43337685/68288942-95acc680-0085-11ea-867f-2aeae3dbbf95.png)
 
 Daarna kregen we les van Ivo, hij heeft uitgelegd wat er nu allemaal mogelijk was. Na de uitleg ben ik bezig geweest met mijn querie schrijven. Dit lukte eerst niet helemaal, mijn code zag er eerst zo uit
-```bash
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -177,7 +177,7 @@ SELECT ?cho ?title ?typeLabel ?img ?lat ?long WHERE {
 Hier ben ik even mee gaan spelen, maar ik kwam er niet uit. Toen kwam Ivo met extra uitleg, en zei hij dat het wel belangrijk was om de dct:spatial te gebruiken. Als je deze niet gebruikt werkt het namelijk niet. 
 
 Dit is nu mijn code 
-```bash
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -211,7 +211,7 @@ Deze code haalt nu alle objecten op met het type 'foto' en daarbij komt dan een 
 
 Nu ik de querie heb geschreven wilde ik weer verder gaan met de data opschonen. In de slack heb ik eerst [dit document](https://docs.google.com/presentation/d/1ynCL4B4DyQ65V3cvjfZvbT2a9YrITbhUUUICoOjAP4c/edit#slide=id.g7081ab7627_0_38) goed bekeken, deze vond ik echt heel handig! Omdat ik dit document had gelezen en alles nu beter snapte, is het me al snel gelukt om de array te veranderen als de geboortedatum eindigt met 19. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   if(element.endsWith('19')) geboortedata[c] = ''
   console.log(element);
@@ -234,7 +234,7 @@ Stap voor stap de dingen die ik in de geboortedata wil opschonen:
 
 Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   geboortedata[c] = element.replace(/\//g, '-')
   if(element.endsWith('19')) geboortedata[c] = ''
@@ -242,7 +242,7 @@ geboortedata.forEach(function(element, c) {
 ```
 
 Hierna heb ik de forEarch functie vervangen met .map. Dit lukte eerst nog niet, maar uiteindelijk kwam ik erachter dat je dan een nieuwe variabele aan moet maken en return moet gebruiken. 
-```bash
+```javascript
 let newArray = geboortedata.map(el => {
   return el.replace(/\//g, '-')
   console.log(el)
