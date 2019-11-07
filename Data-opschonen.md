@@ -30,7 +30,7 @@ console.log(geboortedata)
 
 Ik ben begonnen met de kolom copy pasten en te splitten op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   if(element === '29-10-94') geboortedata[c] = 'OK'
   console.log(element);
@@ -40,7 +40,7 @@ console.log(geboortedata)
 ```
 
 Verder zag ik dat er een datum anders was geschreven, deze heb ik omgeschreven. Hoe ik dat hier heb gedaan is een beetje omslachtig, aangezien het ook met de .replace had gekund. 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
   if(element === '1/1/0001') geboortedata[c] = '01-01-01'
   console.log(element);
@@ -51,7 +51,7 @@ console.log(geboortedata)
 
 Daarna ben ik verder gegaan met alle geboortedata, ik wilde de laatste twee getallen veranderen. Het lukte me alleen niet om die te pakken, ik dacht dat dit met .indexOf of .slice zou kunnen. Ik heb de documentatie wel gelezen op MDN maar ik kwam er nog niet helemaal uit. 
 
-```bash
+```javascript
 geboortedata.forEach(function(element, c) {
 geboortedata[0] = geboortedata[0].slice(0, geboortedata[0].indexOf(“00)) + “TEST”
 });
