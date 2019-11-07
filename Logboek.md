@@ -220,3 +220,12 @@ geboortedata.forEach(function(element, c) {
 console.log(geboortedata)
 ```
 
+Wat ik alleen wil is iets schrijven met een if, wanneer de laatste twee getallen hoger zijn dan .., replace de array dan met ''. Ook zijn er nog veel meer dingen die ik aan wil passen, zo had iemand een geboortdatum anders opgeschreven (1/1/0001). Ik wil er ook voor zorgen dat dit aangepast wordt, hier ga ik morgen mee verder. 
+
+## Wo 06-11
+Stap voor stap de dingen die ik in de geboortedata wil opschonen:
+- [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
+- [ ] Vervang alle '/' met '-'.
+- [ ] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
+- [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaat, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
+
