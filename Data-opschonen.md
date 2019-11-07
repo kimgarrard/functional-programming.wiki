@@ -279,7 +279,7 @@ function main() {
 }
 
 function changeData(array) {
-	return array.map(el => {
+    return array.map(el => {
     el = el.replace(/\//g, "-")
 
     if(el.endsWith("19")) el = ""
