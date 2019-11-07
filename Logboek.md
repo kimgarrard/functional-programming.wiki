@@ -231,3 +231,15 @@ Stap voor stap de dingen die ik in de geboortedata wil opschonen:
 - [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaan, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
 - [ ] *Vervang alle lege arrays met 'null'
 
+Ik ben begonnen met het vervangen van de forEarch met .map. Dit lukte eerst nog niet, maar uiteindelijk kwam ik erachter dat je dan een nieuwe variabele aan moet maken en return moet gebruiken. 
+```bash
+let newArray = geboortedata.map(el => {
+  // el.replace(/\//g, '-')
+  // geboortedata[el] = el.replace("08-01-96", "BOE!")
+  return el.replace(/\//g, '-')
+  console.log(el)
+});
+
+console.log(newArray)
+```
+
