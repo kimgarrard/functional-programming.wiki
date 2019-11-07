@@ -2,7 +2,7 @@ Een opdracht voor vrijdag is het opschonen van de data in javascript, hier hebbe
 
 Ik ben begonnen met een simpel voorbeeld, 
 
-```bash
+```javascript
 let mijnNaam = "Kim Garrard"
     .split(" ")
 
@@ -20,7 +20,7 @@ console.log(mijnNaamTwee)
 Hier maak ik eerst aparte arrays aan met split. Vervolgens heb ik mijn voornaam veranderd aan de hand van replace. 
 Hierna wilde ik meer oefenen door aan de slag te gaan met de data van de enquete, ik wilde bij de geboortedata alle mensen die ingevuld hadden dat ze in 2019 geboren zijn veranderen in 'geen antwoord'.
 
-```bash
+```javascript
 let geboortedata = `GEBOORTEDATA KOLOM`
     .split("\n")
     // .replace("00", "HA")
