@@ -251,8 +251,8 @@ let newArray = geboortedata.map(el => {
 console.log(newArray)
 ```
 
-Daarna heb ik 
-```bash
+Daarna heb ik alle data die eindigde met '19' (dus 2019), vervangen door deze waarde leeg te laten. 
+```javascript
 let newArray = geboortedata.map(el => {
   return el.replace(/\//g, '-')
   if(el.endsWith('19')) el = ''
@@ -263,3 +263,95 @@ let newArray = geboortedata.map(el => {
 console.log(newArray)
 ```
 
+Dit heb ik eerst met bovenstaande manier geprobeerd, maar dit werkte helaas niet. Dat komt omdat wanneer je de return maar 1 keer kan gebruiken, daarna gebeurt er niks meer. Na veel priegelen is het me uiteindelijk gelukt
+
+```javascript
+let newArray = geboortedata.map(el => {
+  el = el.replace(/\//g, '-') 
+  if(el.endsWith('19')) el = ''
+  
+  return el;
+});
+
+console.log(newArray)
+
+```
+
+Hierna ben ik mijn code in Atom gaan schrijven (in plaats van in codepen) en heb ik de code in functies opgeschreven. Nadat dit gelukt was, wilde ik ook nog de '1-1-0001' datum fixen. Dit wilde ik doen door er '01-01-01' van te maken. Dit wilde ik niet alleen voor deze specifiek schrijven, maar voor in het algemeen. Ik wilde ervoor zorgen dat de structuur van de datum altijd xx-xx-xx zou worden. 
+
+Dit vond ik echt heel lastig, ik kwam er echt niet uit. Ik heb het geprobeerd met .indexOf en met .charAt, maar dit lukte niet. Uiteindelijk ben ik er met hulp van Laurens uit gekomen. Hij heeft mij geholpen om een 0 toe te voegen als er maar 1 getal voor het '-' staat
+```javascript
+// Main function
+function main() {
+	console.log(changeData(geboortedata))
+}
+
+function changeData(array) {
+	var resultArray =  array.map(el => {
+    el = el.replace(/\//g, '-')
+
+    if(el.endsWith('19')) el = ''
+
+    el = el.split("-")
+    if (el[0].length == 1) {
+      el[0] = "0"+el[0];
+
+    if (el[1].length == 1) {
+      el[1] = "0"+el[1];
+
+    }
+    }
+
+    return el;
+  })
+
+  return resultArray;
+}
+
+main();
+
+```
+
+Vervolgens wilde ik er nog voor zorgen dat wanneer de laatste twee getallen meer dan twee getallen zijn, alle getallen voor de laatste twee verwijderd worden. Ik wist niet precies hoe dit moest, maar heb opgezocht dat het met .slice moest. Dit heb ik eerst getest op een simpele string
+
+```javascript
+const test = "Kimmetje".slice(-2)
+
+console.log(test) 
+//"je"
+```
+
+Dit heb ik daarna in mijn eigen code toegepast, zo is mijn uiteindelijke code 
+
+```javascript
+let geboortedata = `GEBOORTEDATA`
+    .split("\n");
+
+// Main function
+function main() {
+	console.log(changeData(geboortedata))
+}
+
+function changeData(array) {
+	var resultArray =  array.map(el => {
+    el = el.replace(/\//g, "-")
+
+    if(el.endsWith("19")) el = ""
+
+    el = el.split("-")
+    if (el[0].length == 1) {
+      el[0] = "0"+el[0];
+
+    if (el[1].length == 1) el[1] = "0"+el[1];
+
+    if (el[2].length > 2) el[2] = el[2].slice(-2);
+    }
+
+    return el;
+  })
+
+  return resultArray;
+}
+
+main();
+```
