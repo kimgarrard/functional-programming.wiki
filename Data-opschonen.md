@@ -305,7 +305,7 @@ main();
 Stap voor stap de dingen die ik in de geboortedata (uit de enquête) wil opschonen:
 - [x] forEach vervangen door .map
 - [x] Vervang alle '/' met '-'.
-- [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
+- [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). (nu leeg wanneer laatste getallen '19' zijn)
 - [x] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
 - [x] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaan, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
 - [ ] Vervang alle lege arrays met 'null'
