@@ -227,7 +227,7 @@ Stap voor stap de dingen die ik in de geboortedata wil opschonen:
 - [ ] forEach vervangen door .map
 - [ ] Vervang alle '/' met '-'.
 - [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
-- [ ] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
+- [ ] Wanneer de cijfers voor de '-' (xx-xx-1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
 - [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaan, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
 - [ ] Vervang alle lege arrays met 'null'
 - [ ] Omschrijven in functies en functional programming
