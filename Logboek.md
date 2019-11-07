@@ -229,7 +229,8 @@ Stap voor stap de dingen die ik in de geboortedata wil opschonen:
 - [ ] Wanneer laatste twee cijfers hoger zijn dan 05, maak dan de array '' (leeg). 
 - [ ] Wanneer de cijfers voor de '/' (xx/xx/1999), de x in dit geval, uit 1 cijfer bestaat, zet er dan een 0 voor.
 - [ ] Wanneer de laatste cijfers (01/01/xxxx) uit meer dan twee cijfers bestaan, verwijder dan de voorste cijfers totdat de laatste twee over blijven. 
-- [ ] *Vervang alle lege arrays met 'null'
+- [ ] Vervang alle lege arrays met 'null'
+- [ ] Omschrijven in functies en functional programming
 
 Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast. 
 
@@ -245,6 +246,18 @@ Hierna heb ik de forEarch functie vervangen met .map. Dit lukte eerst nog niet, 
 let newArray = geboortedata.map(el => {
   return el.replace(/\//g, '-')
   console.log(el)
+});
+
+console.log(newArray)
+```
+
+Daarna heb ik 
+```bash
+let newArray = geboortedata.map(el => {
+  return el.replace(/\//g, '-')
+  if(el.endsWith('19')) el = ''
+  
+  return el;
 });
 
 console.log(newArray)
