@@ -10,7 +10,7 @@ Stap voor stap de dingen die ik in de geboortedata (uit de enquête) wil opschon
 - [ ] Omschrijven in functies en functional programming
 
 ## Di 05-11
-Ik ben begonnen met een simpel voorbeeld (nog zonder de data van de enquête
+Ik ben begonnen met een simpel voorbeeld (nog zonder de data van de enquête)
 
 ```javascript
 let mijnNaam = "Kim Garrard"
