@@ -315,7 +315,8 @@ Stap voor stap de dingen die ik in de geboortedata (uit de enquête) wil opschon
 Naast de geboortedata heb ik ook nog de oogkleuren opgeschoond, omdat ik nu al geoefend had met de geboortedatums lukte mij dit al veel beter. Bij de enquête moest dit in hexwaardes worden ingevuld, maar er zat veel variatie met of er een ‘#’ voor stond of niet en soms hadden mensen ook de kleuren gewoon uitgeschreven. Dit is mijn code
 
 <details>
-<summary> DATA </summary>
+<summary>Alle data</summary>
+
 ```javascript
 let oogkleur = `#3d9f54
 #2271b3
@@ -400,7 +401,9 @@ Ff5733
 #301c0f
 #8b4513`
 ```
+
 </details>
+
 
 ```javascript
 let oogkleur = `OOGKLEUR IN HEX`
