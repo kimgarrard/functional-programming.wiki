@@ -131,7 +131,7 @@ let geboortedata = `GEBOORTEDATA KOLOM`
 console.log(geboortedata)
 ```
 
-Hierna heb ik gesplit op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. 
+Hierna heb ik gesplit op enters, zodat alle geboortedata in een losse array staan. Vervolgens wilde ik getallen replacen, maar dat lukte niet op deze manier. Daarom heb ik een forEach loop gebruikt. Coen heeft mij hierbij geholpen, met het meegeven van de parameters.  
 
 ```javascript
 geboortedata.forEach(function(element, c) {
@@ -152,7 +152,7 @@ geboortedata.forEach(function(element, c) {
 
 console.log(geboortedata)
 ```
-Hoe ik dat hier heb gedaan is een beetje omslachtig, aangezien het ook met de .replace had gekund. Daarna ben ik verder gegaan met alle geboortedata, ik wilde de laatste twee getallen veranderen. Het lukte me alleen niet om die te pakken, ik dacht dat dit met .indexOf of .slice zou kunnen. Ik heb de documentatie wel gelezen op MDN maar ik kwam er nog niet helemaal uit. 
+Hoe ik dat hier heb gedaan is een beetje omslachtig, aangezien het ook met de .replace had gekund. Daarna ben ik verder gegaan met alle geboortedata, ik wilde de laatste twee getallen veranderen. Het lukte me alleen niet om die te pakken, ik dacht dat dit met .indexOf of .slice zou kunnen. Ik heb de documentatie wel gelezen op MDN maar ik kwam er nog niet helemaal uit (zoals je ziet). 
 
 ```javascript
 geboortedata.forEach(function(element, c) {
@@ -179,7 +179,7 @@ console.log(geboortedata)
 Wat ik alleen wil is iets schrijven met een if, wanneer de laatste twee getallen hoger zijn dan .., replace de array dan met ''. Ook zijn er nog veel meer dingen die ik aan wil passen, zo had iemand een geboortdatum anders opgeschreven (1/1/0001). Ik wil er ook voor zorgen dat dit aangepast wordt, hier ga ik morgen mee verder. 
 
 ## Do 07-11
-Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het letterlijk met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast. 
+Ik ben begonnen met het vervangen van de '/' met de '-'. Op internet heb ik gezocht hoe je de '/' kunt vervangen. Eerst had ik het letterlijk met '/' gedaan, maar toen werd alleen de eerste vervangen. Door de /g te gebruiken werd het wel overal toegepast, Manouk had deze tip gegeven. 
 
 ```javascript
 geboortedata.forEach(function(element, c) {
@@ -224,7 +224,7 @@ console.log(newArray)
 
 ```
 
-Hierna ben ik mijn code in Atom gaan schrijven (in plaats van in codepen) en heb ik de code in functies opgeschreven. Nadat dit gelukt was, wilde ik ook nog de '1-1-0001' datum fixen. Dit wilde ik doen door er '01-01-01' van te maken. Dit wilde ik niet alleen voor deze specifiek schrijven, maar voor in het algemeen. Ik wilde ervoor zorgen dat de structuur van de datum altijd xx-xx-xx zou worden. 
+Hierna ben ik mijn code in Atom gaan schrijven (in plaats van in codepen) en heb ik de code in functies opgeschreven. De structuur heb ik van de codepen van Robert. Nadat dit gelukt was, wilde ik ook nog de '1-1-0001' datum fixen. Dit wilde ik doen door er '01-01-01' van te maken. Dit wilde ik niet alleen voor deze specifiek schrijven, maar voor in het algemeen. Ik wilde ervoor zorgen dat de structuur van de datum altijd xx-xx-xx zou worden. 
 
 Dit vond ik echt heel lastig, ik kwam er echt niet uit. Ik heb het geprobeerd met .indexOf en met .charAt, maar dit lukte niet. Uiteindelijk ben ik er met hulp van Laurens uit gekomen. Hij heeft mij geholpen om een 0 toe te voegen als er maar 1 getal voor het '-' staat
 ```javascript
