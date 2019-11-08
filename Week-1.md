@@ -1,6 +1,5 @@
 Dit is een logboek waarin ik per dag heb opgeschreven wat ik heb gedaan en geleerd.
 
-# Week 1
 ## Ma 04-11
 Vandaag zijn we een nieuw vak begonnen, genaamd ‘functional programming’. In de ochtend kwam Rik (een opdrachtgever) langs om te vertellen over wat hij graag zou willen zien. Dit waren ideeën voor datavisualisaties met de NMVW data. 
 Het doel van vandaag was om een concept neer te zetten, een repo aan te maken en je wiki bij te werken. 
