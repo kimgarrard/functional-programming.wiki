@@ -432,3 +432,8 @@ main();
 ```
 
 Wat ik hier heb gedaan is eerst weer splitten op enters, daarna heb ik de data aangepast. Zo heb ik eerst alles in hoofdletters gedaan (staat netter) en de ‘#’ vervangen door niks (oftewel hekjes weghalen). Daarnaast heb ik gezegd dat als de lengte van de waarde niet precies 6 is, dat de waarde dan leeg moet worden. 
+
+# Geboortedata
+Stap voor stap de dingen die ik in de geboortedata (uit de enquête) wil opschonen:
+- [ ] forEach vervangen door .map
+- [ ] V
