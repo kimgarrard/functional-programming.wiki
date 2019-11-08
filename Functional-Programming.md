@@ -5,7 +5,7 @@ Voor mijn gevoel gaat functional programming over het zo klein en effectief moge
 
 ## Toepassing
 Ik heb zelf geprobeerd om zoveel mogelijk functional te schrijven, dit heb ik gedaan door veel dingen uit dit bestand te gebruiken: 
-[Functional Programming](https://docs.google.com/presentation/d/1ynCL4B4DyQ65V3cvjfZvbT2a9YrITbhUUUICoOjAP4c/edit#slide=id.g7081ab7627_0_38)
+[Functional Programming](https://docs.google.com/presentation/d/1ynCL4B4DyQ65V3cvjfZvbT2a9YrITbhUUUICoOjAP4c/edit#slide=id.g7081ab7627_0_38).
 Daarnaast kun je rechts in mijn wiki bij het kopje 'data opschonen' zien wat ik nog meer heb gedaan. 
 
 
