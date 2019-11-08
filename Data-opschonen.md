@@ -583,6 +583,7 @@ function replaceElements(el) {
 // replace makeSameDataStructure function
 function makeSameDataStructure(el) {
   el = el.split("-")
+  //dankzij hulp van Laurens
   if (el[0].length == 1) {
     el[0] = "0"+el[0];
 
