@@ -316,7 +316,7 @@ Naast de geboortedata heb ik ook nog de oogkleuren opgeschoond, omdat ik nu al g
 
 <details>
 <summary> DATA </summary>
-````javascript
+```javascript
 let oogkleur = `#3d9f54
 #2271b3
 #634e34
