@@ -553,3 +553,49 @@ main();
 ```
 
 Wat ik hier heb gedaan is eerst weer splitten op enters, daarna heb ik de data aangepast. Zo heb ik eerst alles in hoofdletters gedaan (staat netter) en de ‘#’ vervangen door niks (oftewel hekjes weghalen). Daarnaast heb ik gezegd dat als de lengte van de waarde niet precies 6 is, dat de waarde dan leeg moet worden. 
+
+## Vrij 08-11
+Vandaag heb ik nog geprobeerd om mijn code meer functional te maken, door de code in meerdere functies te schrijven. Dit is na veel proberen uiteindelijk gelukt
+```javascript
+let geboortedata = `GEBOORTEDATA`
+    .split("\n");
+
+
+// Main function
+function main(data) {
+  return data.map((el) => {
+    el = replaceElements(el)
+    el = makeSameDataStructure(el)
+
+    return el;
+  })
+}
+
+// replaceElements function
+function replaceElements(el) {
+  el = el.replace(/\//g, "-")
+
+  if(el.endsWith("19")) el = ""
+
+  return el;
+}
+
+// replace makeSameDataStructure function
+function makeSameDataStructure(el) {
+  el = el.split("-")
+  if (el[0].length == 1) {
+    el[0] = "0"+el[0];
+
+  if (el[1].length == 1) el[1] = "0"+el[1];
+
+  if (el[2].length > 2) el[2] = el[2].slice(-2);
+  }
+
+  el = el.join().replace(/\,/g, "-")
+
+  return el;
+}
+
+console.log(main(geboortedata))
+
+```
