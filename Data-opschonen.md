@@ -1,6 +1,6 @@
 Het opschonen van data in javascript is een opdracht, hier hebben we meerdere lessen in gehad en al snel ben ik begonnen met oefenen. Dit bleek echter lastiger dan ik dacht: ik kon het steeds goed volgen bij de uitleg, maar als ik het zelf moest doen vond ik het enorm moeilijk. 
 
-#Geboortedata
+# Geboortedata
 Stap voor stap de dingen die ik in de geboortedata (uit de enquête) wil opschonen:
 - [ ] forEach vervangen door .map
 - [ ] Vervang alle '/' met '-'.
@@ -311,7 +311,7 @@ Stap voor stap de dingen die ik in de geboortedata (uit de enquête) wil opschon
 - [ ] Vervang alle lege arrays met 'null'
 - [x] Omschrijven in functies en functional programming
 
-#Oogkleur (hexwaardes)
+# Oogkleur (hexwaardes)
 Naast de geboortedata heb ik ook nog de oogkleuren opgeschoond, omdat ik nu al geoefend had met de geboortedatums lukte mij dit al veel beter. Bij de enquête moest dit in hexwaardes worden ingevuld, maar er zat veel variatie met of er een ‘#’ voor stond of niet en soms hadden mensen ook de kleuren gewoon uitgeschreven. Dit is mijn code
 
 <details>
@@ -400,7 +400,7 @@ Ff5733
 #301c0f
 #8b4513`
 ```
-</details
+</details>
 
 ```javascript
 let oogkleur = `OOGKLEUR IN HEX`
