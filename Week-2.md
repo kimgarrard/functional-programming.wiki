@@ -50,7 +50,10 @@ const rightEye = svg.append("circle")
 	.attr("fill", "black");
 ```
 
-Dit heb ik gedaan om even te oefenen met D3, er worden nu 3 cirkels in de svg gemaakt. Daarna heb ik nog een [tutorial](https://www.youtube.com/watch?v=IyIAR65G-GQ&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=12) gedaan, deze gaat over enter, exit en update. Het eerste deel code
+Dit heb ik gedaan om even te oefenen met D3, er worden nu 3 cirkels in de svg gemaakt. Daarna heb ik nog een [tutorial](https://www.youtube.com/watch?v=IyIAR65G-GQ&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=12) gedaan, deze gaat over enter, exit en update.
+
+<details>
+ <summary>Deel 1 - enter&update</summary>
 
 ```javascript
 import { select, range } from "d3";
@@ -89,6 +92,7 @@ console.log(fruits)
 ```
 
 In de comments heb ik voor mezelf opgeschreven wat er gebeurt. Naast enter en exit heb je ook nog update
+</details>
 
 ```javascript
 import { select, range, scaleOrdinal } from "d3";
