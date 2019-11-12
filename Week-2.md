@@ -152,4 +152,4 @@ setTimeout(() => {
 }, 2000)
 ```
 
-De uiteindelijke code, hier is de code meer omgeschreven in functies en wordt ook de nieuwe data (lemon) geüpdate. 
+De uiteindelijke code, hier is de code meer omgeschreven in functies en wordt ook de nieuwe data (lemon) geüpdated.
