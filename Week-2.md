@@ -109,11 +109,11 @@ const radiusScale = scaleOrdinal()
 	.range([50, 30]);
 
 const render = (selection, {fruits}) => {
-  //met enter vul je hier de array fruits met circels
 	const circles = selection.selectAll('circle')
   	.data(fruits);
   
   	circles
+                //met enter vul je hier de array fruits met cirkels
 		.enter().append('circle')
     	                //d = data, i = index
 			.attr('cx', (d, i) => i * 120 + 60)
@@ -147,3 +147,5 @@ setTimeout(() => {
 	render(svg, {fruits});
 }, 2000)
 ```
+
+Hier is de code meer omgeschreven in functies en wordt ook de nieuwe data (lemon) geüpdate. 
