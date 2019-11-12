@@ -50,4 +50,40 @@ const rightEye = svg.append("circle")
 	.attr("fill", "black");
 ```
 
-Dit heb ik gedaan om even te oefenen met D3, er worden nu 3 cirkels in de svg gemaakt. 
+Dit heb ik gedaan om even te oefenen met D3, er worden nu 3 cirkels in de svg gemaakt. Daarna heb ik nog een [tutorial](https://www.youtube.com/watch?v=IyIAR65G-GQ&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=12) gedaan, deze gaat over enter, exit en update. 
+
+```javascript
+import { select, range } from "d3";
+
+const svg = select("svg");
+	
+//parseFloat() maakt van een string een nummer
+//parseFloat() schrijf je in het kort met '+'
+const width = +svg.attr("width");
+const height = +svg.attr("height");
+
+const makeFruit = type => ({type});
+
+//range() maakt een array en met .map loop je hier doorheen
+const fruits = range(5)
+	.map(() => makeFruit("apple"));
+
+//met enter vul je hier de array fruits met circels
+svg.selectAll('circle').data(fruits)
+	.enter().append('circle')
+                //d = data, i = index
+		.attr('cx', (d, i) => i * 120 + 60)
+		.attr('cy', height / 2)
+		.attr('r', 50)
+		.attr('fill', '#c11d1d')
+
+console.log(fruits)
+
+//een appel eten
+fruits.pop();
+
+svg.selectAll('circle').data(fruits)
+	.exit().remove()
+
+console.log(fruits)
+```
