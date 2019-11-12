@@ -50,7 +50,7 @@ const rightEye = svg.append("circle")
 	.attr("fill", "black");
 ```
 
-Dit heb ik gedaan om even te oefenen met D3, er worden nu 3 cirkels in de svg gemaakt. Daarna heb ik nog een [tutorial](https://www.youtube.com/watch?v=IyIAR65G-GQ&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=12) gedaan, deze gaat over enter, exit en update. 
+Dit heb ik gedaan om even te oefenen met D3, er worden nu 3 cirkels in de svg gemaakt. Daarna heb ik nog een [tutorial](https://www.youtube.com/watch?v=IyIAR65G-GQ&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=12) gedaan, deze gaat over enter, exit en update. Het eerste deel code
 
 ```javascript
 import { select, range } from "d3";
@@ -79,7 +79,7 @@ svg.selectAll('circle').data(fruits)
 
 console.log(fruits)
 
-//een appel eten
+//een appel eten, pop() haalt er eentje weg
 fruits.pop();
 
 svg.selectAll('circle').data(fruits)
@@ -87,3 +87,5 @@ svg.selectAll('circle').data(fruits)
 
 console.log(fruits)
 ```
+
+In de comments heb ik voor mezelf opgeschreven wat er gebeurt. 
