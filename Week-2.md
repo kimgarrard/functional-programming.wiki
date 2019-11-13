@@ -383,4 +383,4 @@ function plotLocations() {
 }
 ```
 
-Hier heb ik in plaats van een <circle> een <image> in de svg geplaatst met .append. Deze heb ik hier als test even een directe image source gegeven (in plaats van uit de data). De images worden wel weergegeven, alleen ze worden niet op de goede plek gezet. Hierom ging ik heel lastig denken
+Hier heb ik in plaats van een <circle> een <image> in de svg geplaatst met .append. Deze heb ik hier als test even een directe image source gegeven (in plaats van uit de data). De images worden wel weergegeven, alleen ze worden niet op de goede plek gezet. Hierom ging ik heel lastig denken, dat ik de image moest linken aan de circles. 
