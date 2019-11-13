@@ -1,11 +1,11 @@
 ## Ma 11-11
 Vandaag hadden we eerst een gastcollege in Amsterdam. Hierbij waren we twee gastsprekers, onder andere het proces van een datavisualisatie en leuke voorbeelden kwamen naar voren. 
 
-Daarna zaten we weer in onze klas en hebben we een lang college van D3 gekregen. 
+Daarna zaten we weer in onze klas en hebben we een lang college van svg en D3 gekregen. We begonnen met svg, waarbij we uiteindelijk de opdracht kregen om een tekening met svg in html te maken. Mijn tekening zag er uiteindelijk zo uit
 
-DATADATADATA
+<img width="267" alt="SVG" src="https://user-images.githubusercontent.com/43337685/68746088-22143780-05f8-11ea-9e37-0df7c578288c.png">
 
-Ik ben begonnen met de [introductie](https://d3js.org/#introduction) van d3 te lezen. Daarna heb ik op YouTube een [tutorial](https://www.youtube.com/watch?v=-RQWC4I2I1s&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=4) gevolgd, ik heb de code in vizhub geschreven. 
+Daarna ging het college verder over D3. Ik ben begonnen met de [introductie](https://d3js.org/#introduction) van d3 te lezen. Daarna heb ik op YouTube een [tutorial](https://www.youtube.com/watch?v=-RQWC4I2I1s&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=4) gevolgd, ik heb de code in vizhub geschreven. 
 
 ```javascript
 import { select } from "d3";
@@ -157,3 +157,6 @@ setTimeout(() => {
 ```
 
 De uiteindelijke code, hier is de code meer omgeschreven in functies en wordt ook de nieuwe data (lemon) geüpdated.
+
+### Tegenvaller 
+Nadat ik geoefend had met D3, wilde ik beginnen met mijn datapunten in een map plotten met D3. Laurens had hier een mooi voorbeeld van, maar toen ik mijn eigen querie hierin zette liep ik tegen een behoorlijk groot probleem aan. Ik kwam er namelijk achter dat er honderden of duizenden objecten preciés dezelfde longitude en latitude hebben, waardoor de punten op de kaart helemaal niet verspreid waren. 
