@@ -216,7 +216,7 @@ console.log(namesUnique);
 ## Wo 13-11
 Vandaag bedacht ik me dat het opschonen met javascript helemaal geen zin heeft, omdat binnen de 10.000 objecten er alsnog maar een aantal plekken zijn (waardoor het alsnog niet verspreid is). Ik wilde het dus in SPARQL aanpassen en filteren op unieke longitude en latitudes. Dit heb ik zelf al wel geprobeerd met onder andere GROUP BY en DISTINCT, maar helaas was dat me zelf nog niet gelukt. Ivo zei dat het niet echt mogelijk was om te filteren op longitude en latitude, maar dat het wel kan op land. Hij heeft uiteindelijk een query geschreven die per land één foto ophaalt. 
 
-```javascript
+```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
