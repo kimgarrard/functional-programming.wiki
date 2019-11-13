@@ -246,7 +246,6 @@ WHERE {
   ?type skos:prefLabel ?typeLabel .   
   ?cho edm:object ?type .
 
-  # ?cho dc:title ?title .
   ?cho edm:isShownBy ?img .
   ?cho dc:title ?title .
 
