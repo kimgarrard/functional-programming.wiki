@@ -160,3 +160,55 @@ De uiteindelijke code, hier is de code meer omgeschreven in functies en wordt oo
 
 ### Tegenvaller 
 Nadat ik geoefend had met D3, wilde ik beginnen met mijn datapunten in een map plotten met D3. Laurens had hier een mooi voorbeeld van, maar toen ik mijn eigen querie hierin zette liep ik tegen een behoorlijk groot probleem aan. Ik kwam er namelijk achter dat er honderden of duizenden objecten preciés dezelfde longitude en latitude hebben, waardoor de punten op de kaart helemaal niet verspreid waren. 
+
+<img height="260" alt="KaartD3" src="https://user-images.githubusercontent.com/43337685/68757997-3adb1800-060d-11ea-939b-44ce1844fa85.png">
+
+<img height="260" alt="Kaart" src="https://user-images.githubusercontent.com/43337685/68757826-e6379d00-060c-11ea-939e-8d6faf8704ae.png">
+
+Links zie je de kaart in D3 met witte punten, rechts in google my maps (csv geüpload). 
+
+Eerst wilde ik het uitfilteren met javascript (later bedacht ik me dat dat geen zin had). Dit heb ik eerst geoefend in codepen, na veel opzoeken was het uiteindelijk gelukt
+
+```javascript
+let names = ["Kim", "Tom", "Lisa", "Kim"]
+
+let namesUnique = Array.from(new Set(names));
+
+console.log(namesUnique) //["Kim", "Tom", "Lisa"];
+```
+
+Het enige probleem is dat het niet werkte met objecten, vanwege de 'array.from' denk ik. 
+
+<details>
+<summary>Code</summary>
+
+```javascript
+let names = [
+	{
+		name: 'Kyle',
+		occupation: 'Fashion Designer'
+	},
+	{
+		name: 'Liza',
+		occupation: 'Web Developer'
+	},
+	{
+		name: 'Emily',
+		occupation: 'Web Designer'
+	},
+	{
+		name: 'Melissa',
+		occupation: 'Fashion Designer'
+	},
+	{
+		name: 'Tom',
+		occupation: 'Web Developer'
+	}
+];
+
+let namesUnique = Array.from(new Set(namen.occupation));
+
+console.log(namesUnique);
+```
+
+</details>
