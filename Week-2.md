@@ -233,7 +233,7 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 # een foto per land (met type, img, lat en long van de plaats
 SELECT  (SAMPLE(?cho) AS ?cho) 
-		(SAMPLE(?title) AS ?title) 
+	(SAMPLE(?title) AS ?title) 
         (SAMPLE(?typeLabel) AS ?type) 
         (SAMPLE(?img) AS ?img) 
         (SAMPLE(?lat) AS ?lat)
