@@ -301,3 +301,86 @@ WHERE {
 } GROUP BY ?landLabel
 ORDER BY ?landLabel
 ```
+
+Hierna ben ik weer verder gegaan in D3, als basis heb ik de code van de wereldkaart van Laurens gebruikt. Nadat ik mijn query erin had gezet, wilde ik in plaats van circles als points images hebben. Hier ben ik zo ongeveer de hele dag mee bezig geweest en ik heb heel veel geprobeerd. 
+
+```javascript
+import { select, json, geoPath, geoNaturalEarth1 } from 'd3';
+import { feature } from 'topojson';
+
+const query = `QUERY`
+//Please use your own endpoint when using this 
+const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-06/sparql"
+
+const svg = select('svg')
+//const img = select('img')
+const circleDelay = 10
+const circleSize = 8
+const projection = geoNaturalEarth1()
+const pathGenerator = geoPath().projection(projection)
+
+setupMap()
+drawMap()
+plotLocations()        
+
+function setupMap(){
+  svg
+    .append('path')
+    .attr('class', 'sphere')
+    .attr('d', pathGenerator({ type: 'Sphere' }))
+}
+
+function drawMap() {
+  d3.json('https://unpkg.com/world-atlas@1.1.4/world/110m.json').then(data => {
+    const countries = feature(data, data.objects.countries);
+    svg
+      .selectAll('path')
+      .data(countries.features)
+      .enter()
+      .append('path')
+      .attr('class', 'country')
+      .attr('d', pathGenerator)
+  })
+}
+
+function plotLocations() {
+  fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.json())
+  	.then(json => json.results.bindings)
+    .then(results => {
+    //TODO: clean up results in separate function
+    	results.forEach(result => {
+        result.lat = Number(result.lat.value)
+        result.long = Number(result.long.value)
+      })    
+    	console.log(results)
+      
+    svg
+        .selectAll('circles')
+        .data(results)
+        .enter()
+        .append('image')
+        //.attr('class', 'images')
+        .attr('cx', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('cy', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+        .attr('r', '5px')
+        .attr('xlink:href', 'http://lorempixel.com/200/200/')
+        .attr('width', 200)
+        .attr('height', 200)
+        // .attr(img.src="src=https://collectie.wereldculturen.nl/cc/imageproxy.ashx?server=localhost&port=17581&filename=images/Images/TM//tm-20000161.jpg")
+    	// //Opacity is quite heavy on the rendering process so I've turned it off	
+    	//.attr('opacity', .5)
+    	// .transition()
+    	// .delay(function(d, i) { return i * circleDelay; })
+    	// .duration(1500)
+    	// .ease(d3.easeBounce)
+    	// .attr('r', circleSize+'px')
+  })
+}
+```
+
+Hier heb ik in plaats van een <circle> een <image> in de svg geplaatst met .append. Deze heb ik hier als test even een directe image source gegeven (in plaats van uit de data). De images worden wel weergegeven, alleen ze worden niet op de goede plek gezet. Hierom ging ik heel lastig denken
