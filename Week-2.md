@@ -214,7 +214,7 @@ console.log(namesUnique);
 </details>
 
 ## Wo 13-11
-Vandaag bedacht ik me dat het opschonen met javascript helemaal geen zin heeft, omdat binnen de 10.000 objecten er alsnog maar een aantal plekken zijn (waardoor het alsnog niet verspreid is). Ik wilde het dus in SPARQL aanpassen en filteren op unieke longitude en latitudes. Dit heb ik zelf al wel geprobeerd met onder andere GROUP BY en DISTINCT, maar helaas was dat me zelf nog niet gelukt. 
+Vandaag bedacht ik me dat het opschonen met javascript helemaal geen zin heeft, omdat binnen de 10.000 objecten er alsnog maar een aantal plekken zijn (waardoor het alsnog niet verspreid is). Ik wilde het dus in SPARQL aanpassen en filteren op unieke longitude en latitudes. Dit heb ik zelf al wel geprobeerd met onder andere GROUP BY en DISTINCT, maar helaas was dat me zelf nog niet gelukt (achteraf blijkt dat ik er best dichtbij was). 
 
 <details>
 <summary>Zelf geoefend - SPARQL</summary>
