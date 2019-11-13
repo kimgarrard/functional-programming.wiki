@@ -161,9 +161,9 @@ De uiteindelijke code, hier is de code meer omgeschreven in functies en wordt oo
 ### Tegenvaller 
 Nadat ik geoefend had met D3, wilde ik beginnen met mijn datapunten in een map plotten met D3. Laurens had hier een mooi voorbeeld van, maar toen ik mijn eigen querie hierin zette liep ik tegen een behoorlijk groot probleem aan. Ik kwam er namelijk achter dat er honderden of duizenden objecten preciés dezelfde longitude en latitude hebben, waardoor de punten op de kaart helemaal niet verspreid waren. 
 
-<img width="260" alt="KaartD3" src="https://user-images.githubusercontent.com/43337685/68757997-3adb1800-060d-11ea-939b-44ce1844fa85.png">
+<img width="300" alt="KaartD3" src="https://user-images.githubusercontent.com/43337685/68757997-3adb1800-060d-11ea-939b-44ce1844fa85.png">
 
-<img width="260" alt="Kaart" src="https://user-images.githubusercontent.com/43337685/68757826-e6379d00-060c-11ea-939e-8d6faf8704ae.png">
+<img width="300" alt="Kaart" src="https://user-images.githubusercontent.com/43337685/68757826-e6379d00-060c-11ea-939e-8d6faf8704ae.png">
 
 Links zie je de kaart in D3 met witte punten, rechts in google my maps (csv geüpload). 
 
