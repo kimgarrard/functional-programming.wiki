@@ -231,7 +231,7 @@ PREFIX gn: <http://www.geonames.org/ontology#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-# e1n foto per land (met type, img, lat en long van de plaats
+# een foto per land (met type, img, lat en long van de plaats
 SELECT  (SAMPLE(?cho) AS ?cho) 
 		(SAMPLE(?title) AS ?title) 
         (SAMPLE(?typeLabel) AS ?type) 
