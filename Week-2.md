@@ -435,3 +435,22 @@ function plotLocations() {
   })
 }
 ```
+
+Uiteindelijk heb ik het aan Laurens gevraagd en heeft hij mij geholpen, ik bleek eigenlijk al vrij dichtbij te zitten. Ik moest wel een element <image> appenden, alleen moest ik dan de coördinaten veranderen door de 'c' ervoor weg te halen (cx, cy). Achteraf is dit heel logisch, alleen waar ik tegen aan liep was dat ik niet wist dat een image een x en een y kon hebben. 
+
+```javascript
+svg
+        .selectAll('circle')
+        .data(results)
+        .enter()
+        .append('image')
+    		.attr("class", "nodes")
+    		.attr("xlink:href", d => d.img)
+        .attr('class', 'images')
+        .attr('x', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('y', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+```
