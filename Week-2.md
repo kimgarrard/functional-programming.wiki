@@ -3,7 +3,7 @@ Vandaag hadden we eerst een gastcollege in Amsterdam. Hierbij waren we twee gast
 
 Daarna zaten we weer in onze klas en hebben we een lang college van svg en D3 gekregen. We begonnen met svg, waarbij we uiteindelijk de opdracht kregen om een tekening met svg in html te maken. Mijn tekening zag er uiteindelijk zo uit
 
-<img width="267" alt="SVG" src="https://user-images.githubusercontent.com/43337685/68746088-22143780-05f8-11ea-9e37-0df7c578288c.png">
+<img width="350" alt="SVG" src="https://user-images.githubusercontent.com/43337685/68746088-22143780-05f8-11ea-9e37-0df7c578288c.png">
 
 Daarna ging het college verder over D3. Ik ben begonnen met de [introductie](https://d3js.org/#introduction) van d3 te lezen. Daarna heb ik op YouTube een [tutorial](https://www.youtube.com/watch?v=-RQWC4I2I1s&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=4) gevolgd, ik heb de code in vizhub geschreven. 
 
@@ -467,3 +467,5 @@ function changeImageURL(results){
   return results
 }
 ```
+
+Verder hadden we vandaag conceptpresentatie, deze ging voor mijn gevoel wel goed. Cindy leek ook enthousaist. Hierna ben ik weer verder gegaan en heb ik alles afgemaakt. 
