@@ -454,3 +454,16 @@ svg
           return projection([d.long, d.lat])[1]
         })
 ```
+
+## Do 14-11
+Vandaag ben ik begonnen met wat css dingetjes en heb ik mijn wiki en readme bijgewerkt. Daarna heb ik mijn data meer omgeschreven aan de hand van de voorbeelden van Laurens, waardoor ik niet steeds .value hoef op te schrijven. Verder heb ik ook een functie geschreven die ervoor zorgt dat voor alle afbeeldingen niet 'http' maar 'https' hebben. 
+
+```javascript
+//Vervang 'http' door 'https'
+function changeImageURL(results){
+  results.map(result => {
+    result.img = result.img.replace('http', 'https')
+  })    
+  return results
+}
+```
