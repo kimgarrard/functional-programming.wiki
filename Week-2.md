@@ -383,4 +383,55 @@ function plotLocations() {
 }
 ```
 
-Hier heb ik in plaats van een <circle> een <image> in de svg geplaatst met .append. Deze heb ik hier als test even een directe image source gegeven (in plaats van uit de data). De images worden wel weergegeven, alleen ze worden niet op de goede plek gezet. Hierom ging ik heel lastig denken, dat ik de image moest linken aan de circles. 
+Hier heb ik in plaats van een <circle> een <image> in de svg geplaatst met .append. Deze heb ik hier als test even een directe image source gegeven (in plaats van uit de data). De images worden wel weergegeven, alleen ze worden niet op de goede plek gezet. Hierom ging ik heel lastig denken, dat ik de image moest linken aan de circles. Zo kwam ik uiteindelijk op [deze bron](http://plnkr.co/edit/4sQSQ0ChpJon4OwY2Ag1?p=preview), waarbij er patterns worden aangemaakt met de images erin. Deze worden vervolgens vanuit de circels weer aan elkaar gelinkt. Dit werkte alleen helaas niet (ik heb de code gekopiëerd vanaf de plotLocations() functie)
+
+```javascript
+function plotLocations() {
+  fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.json())
+    .then(json => json.results.bindings)
+    .then(results => {
+    //TODO: clean up results in separate function
+    	results.forEach(result => {
+        result.lat = Number(result.lat.value)
+        result.long = Number(result.long.value)
+      })    
+    	console.log(results)
+      
+    results.forEach(function(d, i) {
+    defs
+    	   .selectAll('patterns')
+           .data(results)
+           .enter()
+    	   .append('svg:pattern')
+           .append("svg:image")
+           .attr("id", "foto" + i)
+    	   .attr('xlink:href', "https://collectie.wereldculturen.nl/cc/imageproxy.ashx?server=localhost&port=17581&filename=images/Images/TM//tm-20000161.jpg")
+           .attr("width", 50)
+    	   .attr("height", 50)
+    	   .attr("x", 0)
+           .attr("y", 0);
+    
+     svg
+    	//.attr("xlink:href", d.img)
+        .selectAll('circles')
+        .data(results)
+        .enter()
+        .append('circle')
+	  //.attr('class', 'images')
+          .attr('cx', function(d) {
+            return projection([d.long, d.lat])[0]
+          })
+          .attr('cy', function(d) {
+            return projection([d.long, d.lat])[1]
+          })
+          .attr('r', '5px')
+          .style("fill", "url(#foto" + i + ")")
+
+          //.attr('xlink:href', 'http://lorempixel.com/200/200/')
+          //.attr('width', 50)
+          //.attr('height', 50)
+    })
+  })
+}
+```
