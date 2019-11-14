@@ -600,3 +600,29 @@ function makeSameDataStructure(el) {
 console.log(main(geboortedata))
 
 ```
+
+# Foto's over de wereld
+Ook de data voor mijn visualisatie heb ik uiteindelijk een klein beetje opgeschoond. Dit heb ik ten eerste gedaan door de data mooier te maken, dat er elke keer gelijk de value achter het onderwerp komt te staan. Hiervoor heb ik de code van Laurens gebruikt
+
+```javascript
+function cleanData(data){
+   let result = {}
+    Object.entries(data)
+    	.map(([key, propValue]) => { 		
+				result[key] = propValue.value
+  	})
+   return result
+}
+```
+
+Daarnaast heb ik ook van de afbeeldingen alle 'http' vervangen door 'https'
+
+```javascript
+//Vervang 'http' door 'https'
+function changeImageURL(results){
+  results.map(result => {
+    result.img = result.img.replace('http', 'https')
+  })    
+  return results
+}
+```
