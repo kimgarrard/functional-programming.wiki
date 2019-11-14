@@ -58,7 +58,7 @@ console.log(main(geboortedata))
 ```
 </details>
 
-Verder heb ik ook mijn code voor mijn visualisatie zoveel mogelijk functioneel gemaakt, dit heb ik onder andere gedaan door alles in verschillende functies te schrijven. 
+Verder heb ik ook mijn code voor mijn visualisatie zoveel mogelijk functioneel gemaakt, dit heb ik onder andere gedaan door alles in verschillende functies te schrijven. Daarnaast heb ik geprobeerd alles zo kort mogelijk te schrijven en zijn er meerdere functies die je op andere data ook toe kunt passen. 
 
 <details>
 
@@ -143,7 +143,7 @@ function plotImages(data) {
       .selectAll('imageDiv')
       .data(data)
       .enter()
-  		//dankzij hulp van Laurens
+      //dankzij hulp van Laurens
       .append('image')
         .attr("xlink:href", d => d.img)
         .attr('class', 'images')
