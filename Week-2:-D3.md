@@ -468,4 +468,17 @@ function changeImageURL(results){
 }
 ```
 
-Verder hadden we vandaag conceptpresentatie, deze ging voor mijn gevoel wel goed. Cindy leek ook enthousaist. Hierna ben ik weer verder gegaan en heb ik alles afgemaakt. 
+Verder hadden we vandaag conceptpresentatie, deze ging voor mijn gevoel wel goed. Cindy leek ook enthousaist. Hierna ben ik weer verder gegaan en heb ik alles afgemaakt. Ook heb ik de data getransformeerd, aan de hand van de code van Laurens. Ik heb gesorteerd op type
+
+```javascript
+//Nest the data per type
+function transformData(source){
+  let transformed = d3.nest()
+     .key(function(d) { return d.type; })
+     .entries(source);
+  transformed.forEach(type => {
+     type.amount = type.values.length
+  })
+  return transformed
+}
+```
