@@ -607,9 +607,9 @@ Ook de data voor mijn visualisatie heb ik uiteindelijk een klein beetje opgescho
 ```javascript
 function cleanData(data){
    let result = {}
-    Object.entries(data)
+   Object.entries(data)
     	.map(([key, propValue]) => { 		
-				result[key] = propValue.value
+	    result[key] = propValue.value
   	})
    return result
 }
