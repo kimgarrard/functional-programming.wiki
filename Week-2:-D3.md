@@ -493,7 +493,7 @@ function cleanData(data){
    let result = {}
     Object.entries(data)
     	.map(([key, propValue]) => {
-				result[key] = propValue.value
+	    result[key] = propValue.value
   	})
    return result
 }
