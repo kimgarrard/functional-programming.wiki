@@ -456,7 +456,50 @@ svg
 ```
 
 ## Do 14-11
-Vandaag ben ik begonnen met wat css dingetjes en heb ik mijn wiki en readme bijgewerkt. Daarna heb ik mijn data meer omgeschreven aan de hand van de voorbeelden van Laurens, waardoor ik niet steeds .value hoef op te schrijven. Verder heb ik ook een functie geschreven die ervoor zorgt dat voor alle afbeeldingen niet 'http' maar 'https' hebben. 
+Vandaag ben ik begonnen met wat css dingetjes en heb ik mijn wiki en readme bijgewerkt. Daarna heb ik mijn data meer omgeschreven aan de hand van de voorbeelden van Laurens, waardoor ik niet steeds .value hoef op te schrijven.
+
+```javascript
+//functies setupMap() en drawMap() van Laurens
+//https://beta.vizhub.com/Razpudding/6b3c5d10edba4c86babf4b6bc204c5f0
+setupMap()
+drawMap()
+data()
+
+//Alle data functies aanroepen
+//Code opzet van Laurens
+//Function changeImageURL() en plotImages() zelf toegevoegd
+//https://beta.vizhub.com/Razpudding/2e039bf6e39a421180741285a8f735a3
+async function data() {
+  let data = await loadJSONData(endpoint, query)
+  //pas werken met data wanneer data is omgezet in json
+  data = data.map(cleanData)
+  data = changeImageURL(data)
+  //code van Laurens, aangepast naar type
+  // data = transformData(data)
+  console.log(data)
+  data = plotImages(data)
+}
+
+//Code van Laurens
+//Data wordt geladen en omgezet in json
+function loadJSONData(url, query){
+  return json(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.results.bindings)
+}
+
+//Code van Laurens, parameter (data) aangepast
+//This function gets the nested value out of the object in each property in our data
+function cleanData(data){
+   let result = {}
+    Object.entries(data)
+    	.map(([key, propValue]) => {
+				result[key] = propValue.value
+  	})
+   return result
+}
+```
+
+Verder heb ik ook een functie geschreven die ervoor zorgt dat voor alle afbeeldingen niet 'http' maar 'https' hebben. 
 
 ```javascript
 //Vervang 'http' door 'https'
