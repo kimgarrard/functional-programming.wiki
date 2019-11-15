@@ -587,9 +587,9 @@ function makeSameDataStructure(el) {
   if (el[0].length == 1) {
     el[0] = "0"+el[0];
 
-  if (el[1].length == 1) el[1] = "0"+el[1];
+    if (el[1].length == 1) el[1] = "0"+el[1];
 
-  if (el[2].length > 2) el[2] = el[2].slice(-2);
+    if (el[2].length > 2) el[2] = el[2].slice(-2);
   }
 
   el = el.join().replace(/\,/g, "-")
